@@ -114,7 +114,7 @@
 
   <p class="lead">Выберите устройство — установка занимает меньше минуты.</p>
 
-  <a id="cta" class="cta" href="downloads/Protey-Android-0.2.9.apk" download>
+  <a id="cta" class="cta" href="downloads/Protey-Android-0.3.0.apk" download>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/>
     </svg>
@@ -131,9 +131,9 @@
         <path d="M11 18h2"/>
       </svg>
       <h2>Телефон</h2>
-      <div class="meta">Android 8.0+ · APK 5.0 МБ · версия 0.2.9</div>
-      <a class="btn" href="downloads/Protey-Android-0.2.9.apk" download>Скачать для Android</a>
-      <div class="hash">SHA-256 APK: 1D10D5AE736EBE9692BA146503F863BFB27590230EDA3E0E183EDB7D64513D43</div>
+      <div class="meta">Android 8.0+ · APK 5.0 МБ · версия 0.3.0</div>
+      <a class="btn" href="downloads/Protey-Android-0.3.0.apk" download>Скачать для Android</a>
+      <div class="hash">SHA-256 APK: 3407ED5D7DDE5CAD01430A813E7188AABDCED590EF7BBB3E71D8AF05388C37E7</div>
     </div>
 
     <div class="card">
@@ -143,7 +143,7 @@
         <path d="M12 16v4"/>
       </svg>
       <h2>Компьютер</h2>
-      <div class="meta">Windows 10/11 · установщик 20.3 МБ · версия 0.3.35</div>
+      <div class="meta">Windows 10/11 · установщик 20.3 МБ · версия 0.3.0</div>
       <a class="btn" href="downloads/Protey-Setup-0.3.35-Windows.exe" download>Скачать для Windows</a>
     </div>
   </div>
@@ -175,7 +175,7 @@
     var hint = document.getElementById('cta-hint');
     if (!cta || !label || !hint) return;
     if (ua.indexOf('android') !== -1) {
-      cta.href = 'downloads/Protey-Android-0.2.9.apk';
+      cta.href = 'downloads/Protey-Android-0.3.0.apk';
       label.textContent = 'Скачать для Android';
       hint.textContent = 'APK · 5.0 МБ · Android 8.0+';
     } else if (ua.indexOf('windows') !== -1) {
@@ -189,7 +189,7 @@
       label.textContent = 'Открыть бота в Telegram';
       hint.textContent = 'Для iOS приложения пока нет';
     } else {
-      cta.href = 'downloads/Protey-Android-0.2.9.apk';
+      cta.href = 'downloads/Protey-Android-0.3.0.apk';
       label.textContent = 'Скачать для Android';
       hint.textContent = 'APK · 5.0 МБ (для ПК — ниже установщик)';
     }
@@ -197,6 +197,7 @@
 </script>
 </body>
 </html>
+
 
 
 
