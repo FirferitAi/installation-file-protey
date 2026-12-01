@@ -36,6 +36,21 @@
   h1 { margin: 0; font-size: 42px; letter-spacing: 1px; font-weight: 800; }
   .sub { color: var(--muted); margin: 4px 0 0; font-size: 15px; }
   .lead { color: #b9c4d6; margin: 26px 0 18px; font-size: 17px; line-height: 1.5; }
+  .cta {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    width: 100%;
+    padding: 20px 24px;
+    margin: 4px 0 26px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #5b9bff, #2563eb);
+    color: #fff; text-decoration: none;
+    box-shadow: 0 14px 40px rgba(37,99,235,.40), inset 0 1px 0 rgba(255,255,255,.25);
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .cta:hover { transform: translateY(-2px); filter: brightness(1.07); }
+  .cta svg { width: 34px; height: 34px; flex: none; }
+  .cta b { display: block; font-size: 21px; font-weight: 800; letter-spacing: .2px; }
+  .cta small { display: block; margin-top: 3px; font-size: 13px; opacity: .85; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 32px; } }
   .card {
@@ -99,6 +114,16 @@
 
   <p class="lead">Выберите устройство — установка занимает меньше минуты.</p>
 
+  <a id="cta" class="cta" href="downloads/Protey-Android-0.2.1.apk" download>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3v12"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/>
+    </svg>
+    <span>
+      <b id="cta-label">Скачать Protey</b>
+      <small id="cta-hint">APK для Android · 5.0 МБ</small>
+    </span>
+  </a>
+
   <div class="grid">
     <div class="card">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -142,5 +167,33 @@
 
   <footer>Protey · protey:// · 2026</footer>
 </div>
+<script>
+  (function () {
+    var ua = navigator.userAgent.toLowerCase();
+    var cta = document.getElementById('cta');
+    var label = document.getElementById('cta-label');
+    var hint = document.getElementById('cta-hint');
+    if (!cta || !label || !hint) return;
+    if (ua.indexOf('android') !== -1) {
+      cta.href = 'downloads/Protey-Android-0.2.1.apk';
+      label.textContent = 'Скачать для Android';
+      hint.textContent = 'APK · 5.0 МБ · Android 8.0+';
+    } else if (ua.indexOf('windows') !== -1) {
+      cta.href = 'downloads/Protey-Setup-3.35-Windows.exe';
+      label.textContent = 'Скачать для Windows';
+      hint.textContent = 'Установщик · 20.3 МБ · Windows 10/11';
+      cta.removeAttribute('download');
+    } else if (ua.indexOf('iphone') !== -1 || ua.indexOf('ipad') !== -1) {
+      cta.href = 'https://t.me/proteyvpnbot';
+      cta.removeAttribute('download');
+      label.textContent = 'Открыть бота в Telegram';
+      hint.textContent = 'Для iOS приложения пока нет';
+    } else {
+      cta.href = 'downloads/Protey-Android-0.2.1.apk';
+      label.textContent = 'Скачать для Android';
+      hint.textContent = 'APK · 5.0 МБ (для ПК — ниже установщик)';
+    }
+  })();
+</script>
 </body>
 </html>
